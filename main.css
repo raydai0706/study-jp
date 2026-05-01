@@ -116,8 +116,10 @@ body {
    gap: 10px 0;
    width: 100%;
    height: 100%;
+   min-height: calc(100vh - 100px);
    font-size: 1.8em;
    margin-bottom: 60px;
+   overscroll-behavior: contain;
 }
 .page.active {
    display: flex !important;
@@ -143,6 +145,12 @@ body {
 }
 div:not(.header)>.title {
    width: 100%;
+   display: flex;
+   align-items: center;
+}
+.title svg {
+   width: 60px;
+   height: 60px;
 }
 .title.st {
    font-size: 1.2em;
@@ -249,6 +257,26 @@ div:not(.header)>.title::before,
    padding: 10px 20px;
    transition: transform 0.1s ease-in-out;
    cursor: pointer;
+}
+.card .percentage {
+   position: absolute;
+   right: 5px;
+   width: 56px;
+   height: 56px;
+}
+.card .percentage svg {
+   transform: rotate(-90deg);
+   width: 56px;
+   height: 56px;
+}
+.card .percentage .text {
+   position: absolute;
+   inset: 0;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   font-size: 12px;
+   font-weight: 700;
 }
 .section .bubble {
    position: relative;
@@ -475,7 +503,7 @@ div:not(.header)>.title::before,
       transition: bottom 0.3s ease;
    }
    .page.gray.active .panel.slide {
-      bottom: -10px;
+      bottom: -25px;
    }
 }
 .slide .content .title {
@@ -875,6 +903,10 @@ p.sound {
    height: 55px;
    font-size: 0.7em;
    padding: 6px 20px 2px;
+   transition: transform 0.1s ease;
+}
+.panel.cards .feedback .btn:active {
+   transform: scale(0.9);
 }
 .panel:has(.surface.cards) {
    background-color: gray;
@@ -924,7 +956,11 @@ p.sound {
    align-items: center;
    gap: 5px;
    text-align: center;
+   transition: transform 0.1s ease;
    cursor: pointer;
+}
+.cards .control>div:active {
+   transform: scale(0.9);
 }
 .separate>div:not(:last-child)::after {
    content: ' ';
@@ -949,14 +985,6 @@ p.sound {
    font-size: 0.5em;
    border-radius: 10px;
    padding: 1px 10px;
-}
-.exam>.title {
-   display: flex;
-   align-items: center;
-}
-.exam>.title svg {
-   width: 60px;
-   height: 60px;
 }
 .exam .section .option {
    justify-content: flex-start;

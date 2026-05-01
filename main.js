@@ -1,7 +1,7 @@
 const mainPageTypeList = {
-   learn: { svg: 'book', btnText: '學習', title: '學習頁面' },
-   chat: { svg: 'chat', btnText: '對話', title: '對話頁面' },
-   cards: { svg: 'card', btnText: '字卡', title: '單字卡頁面' },
+   learn: { svg: 'book', btnText: '學習', title: `${figureList.learning}學習頁面` },
+   chat: { svg: 'chat', btnText: '對話', title: `${figureList.chat}對話頁面` },
+   cards: { svg: 'card', btnText: '字卡', title: `${figureList.cards}單字卡頁面` },
    exam: { svg: 'pencil', btnText: '測驗', title: `${svgList.jlpt}模擬測驗` },
    translate: { svg: 'translate', btnText: '翻譯', title: '翻譯頁面' },
 };
@@ -364,6 +364,8 @@ function getRandomHiragana(list, count) {
 wordList.forEach((list, index) => {
    const card = addEl(mainPageList.cards.page, 'div', 'card');
    addEl(card, 'div', 'title', `單字卡${index + 1}`);
+   const percentageChart = addEl(card, 'div', 'percentage');
+   percentageChart.innerHTML = renderPieChart(Math.floor(Math.random() * 100));
    const page = addEl(undefined, 'div', `page cards`);
    const createPage = () => {
       container.append(page);
@@ -399,6 +401,14 @@ wordList.forEach((list, index) => {
             wordPanel.show(item);
          });
       });
+      if (checkedCount < 20) {
+         Array.from(wordSection.children).forEach(itemDiv => {
+            if (checkedCount >= 20) return;
+            if (itemDiv.classList.contains('checked')) return;
+            itemDiv.classList.add('checked');
+            checkedCount++;
+         });
+      }
       const startBtn = addEl(content, 'button', 'start btn', '開始');
       startBtn.onclick = () => {
          const wordList = Array.from(wordSection.children).filter(child => child.classList.contains('checked')).map(child => child.dataset.word);
@@ -644,14 +654,16 @@ class CardPage {
       this.exampleTitle = addEl(this.exampleSection, 'p', 'subtitle', '例句');
       this.exampleContent = addEl(this.exampleSection, 'div', 'content');
       const feedbackSection = addEl(this.panel, 'div', 'feedback');
-      addBtn(feedbackSection, 'btn well correct', `${svgList.smile}已熟悉`, () => this.callMiniQuiz());
-      addBtn(feedbackSection, 'btn later neutral', `${svgList.neutral}最後覆習一次`, () => this.reinsertCard(this.wordList.length));
       addBtn(feedbackSection, 'btn hard wrong', `${svgList.sad}頻繁出現`, () => this.reinsertCard(Math.min(this.wordList.length, Math.floor(Math.random() * 5))));
+      addBtn(feedbackSection, 'btn later neutral', `${svgList.neutral}最後覆習`, () => this.reinsertCard(this.wordList.length));
+      addBtn(feedbackSection, 'btn well correct', `${svgList.smile}已經記住`, () => this.callMiniQuiz());
    }
    callMiniQuiz() {
       const questions = [this.currentCard];
       if (this.learned.length > 4) {
-         questions.unshift(this.learned[Math.floor(Math.random() * this.learned.length)]);
+         let newCard = this.learned[Math.floor(Math.random() * this.learned.length)];
+         while (newCard.jp == this.currentCard.jp) { newCard = this.learned[Math.floor(Math.random() * this.learned.length)]; }
+         questions.unshift(newCard);
       }
       miniQuiz.start(questions, this.learned.length < 4 ? [this.wordList[0], this.wordList[1], this.wordList[2], this.wordList[3]] : this.learned, () => {
          showPanel(this.panel);
@@ -1601,6 +1613,22 @@ function getRubySentense(item) {
       const word = jpData.word[w];
       return getRubyText(word.jp, word.hg);
    }).join('');
+}
+function renderPieChart(percentage) {
+   const radius = 23;
+   const circumference = 2 * Math.PI * radius;
+   const offset = circumference - (percentage / 100) * circumference;
+   return `<svg viewBox="0 0 56 56">
+               <circle cx="28" cy="28" r="${radius}" fill="none" stroke="rgba(0,0,0,0.06)" stroke-width="5"/>
+               <circle cx="28" cy="28" r="${radius}" fill="none" stroke="var(--primary)" stroke-width="5" 
+                  stroke-linecap="round"
+                  stroke-dasharray="${circumference}" 
+                  stroke-dashoffset="${offset}"
+                  style="transition: stroke-dashoffset 0.6s ease"/>
+            </svg>
+            <div class="text">${percentage}%</div>
+
+   `;
 }
 function addStrokeText(parent, text, layers) {
    const svgNS = "http://www.w3.org/2000/svg";
