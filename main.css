@@ -42,7 +42,7 @@ button.disabled {
 button:hover,
 .content:not(.board) .grid-item:hover,
 .question .sound:hover,
-.card:hover,
+.card:not(.disabled):hover,
 .option:hover {
    transform: scale(1.03);
 }
@@ -59,9 +59,10 @@ table thead {
    font-weight: 600;
 }
 table td {
-   padding: 1px 5px;
-   border-bottom: 1px solid #f0f0f0;
    color: #444;
+   white-space: nowrap;
+   border-bottom: 1px solid #f0f0f0;
+   padding: 1px 5px;
 }
 table tbody tr:nth-child(even) {
    background-color: #fafafa;
@@ -115,7 +116,6 @@ body {
    align-content: flex-start;
    gap: 10px 0;
    width: 100%;
-   height: 100%;
    min-height: calc(100vh - 100px);
    font-size: 1.8em;
    margin-bottom: 60px;
@@ -185,6 +185,9 @@ div:not(.header)>.title::before,
 }
 .page>.desc {
    margin-bottom: 20px;
+}
+.full {
+   width: 100%;
 }
 .hk {
    color: var(--green2);
@@ -257,6 +260,10 @@ div:not(.header)>.title::before,
    padding: 10px 20px;
    transition: transform 0.1s ease-in-out;
    cursor: pointer;
+}
+.card.disabled{
+   box-shadow: none;
+   cursor: auto;
 }
 .card .percentage {
    position: absolute;
@@ -376,25 +383,25 @@ div:not(.header)>.title::before,
    width: 120px;
    margin-left: auto;
 }
-.particle, .particle td {
-   color: purple;
+span.particle, .particle td {
+   color: gray;
    font-weight: bold;
 }
-.verb, .verb td {
+span.verb, .verb td {
    color: red;
    font-weight: bold;
 }
-.noun, .noun td {
+span.noun, .noun td {
    color: blue;
    font-weight: bold;
 }
-.adjective, .adjective td {
+span.adjective, .adjective td {
    color: orange;
    font-weight: bold;
 }
 .particle.border {
-   background-color: rgba(128, 0, 128, 0.1);
-   border: 1px solid purple;
+   background-color: rgba(117, 117, 117, 0.1);
+   border: 1px solid gray;
 }
 .verb.border {
    background-color: rgba(255, 0, 0, 0.1);
@@ -421,12 +428,12 @@ div:not(.header)>.title::before,
    margin-left: 10px;
 }
 .page>.content {
-   padding-bottom: 100px;
+   padding-bottom: 50px;
 }
 .page .subtitle {
    position: relative;
    width: 100%;
-   font-size: 1.7em;
+   font-size: 1.5em;
    margin-left: 10px;
    margin-bottom: 0;
 }
@@ -544,9 +551,6 @@ div:not(.header)>.title::before,
    right: 20px;
    width: 20px;
    height: 20px;
-}
-.panel.word .desc {
-   width: 100%;
 }
 .checkbox {
    width: 24px;
@@ -707,6 +711,7 @@ p.sound {
 }
 .question .sound,
 .option .sound {
+   width: 100%;
    height: 100%;
 }
 .close-hint {

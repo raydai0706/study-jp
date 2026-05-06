@@ -27,12 +27,12 @@ const learnPageCardList = {
       gridItemList: gridList.number, additionAction: (grid, index) => {
          if (index == 0) addEl(grid, 'p', 'subtitle', '音讀(漢音)');
          else if (index == 15) {
-            addEl(grid, 'p', 'card block', `<p class="subtitle">數字有2種讀法，訓讀(和語)&音讀(漢音)。</p>(訓讀)就是以日語固有的發音來讀。<br>(音讀)的發音與漢字發音相似。<br>*1-10(訓讀)(音讀)都可以，但11以後的數字一律用(音讀)。`);
-            addEl(grid, 'p', 'card block', `數字0通常會唸外來語「ゼロ(zero)」。`);
-            addEl(grid, 'p', 'card block', `如果在讀「連續數」(1,2,3,4...)時，單一音的2(に)、4(し)、5(ご)會唸成長音。`);
-            addEl(grid, 'p', 'card block', `數字「100」會唸作「百」而非「一百」，因此一百元就是「百円」。<br>一千元就是「千円」。<br>萬、億、兆後才需要加「一」，「一万円」，「一億円」`);
+            addEl(grid, 'div', 'card block disabled', `<p class="title">數字有2種讀法，訓讀(和語)&音讀(漢音)。</p>(訓讀)就是以日語固有的發音來讀。<br>(音讀)的發音與漢字發音相似。<br>*1-10(訓讀)(音讀)都可以，但11以後的數字一律用(音讀)。`);
+            addEl(grid, 'div', 'card block disabled', `數字0通常會唸外來語「ゼロ(zero)」。`);
+            addEl(grid, 'div', 'card block disabled', `如果在讀「連續數」(1,2,3,4...)時，單一音的2(に)、4(し)、5(ご)會唸成長音。`);
+            addEl(grid, 'div', 'card block disabled', `數字「100」會唸作「百」而非「一百」，因此一百元就是「百円」。<br>一千元就是「千円」。<br>萬、億、兆後才需要加「一」，「一万円」，「一億円」`);
          } else if (index == 25) {
-            addEl(grid, 'p', 'card block', `<p style="width:100%;">數字「604」會唸作${getRubyText("六百四", "ろっぴゃく よん")}而非「六百零四」。</p>*日文沒有「零幾」的說法。`);
+            addEl(grid, 'div', 'card block disabled', `<p style="width:100%;">數字「604」會唸作${getRubyText("六百四", "ろっぴゃく よん")}而非「六百零四」。</p>*日文沒有「零幾」的說法。`);
          }
       },
       content: (item) => `<div>${item.hk}</div><div class="desc">${item.hg || item.ka}</div>`
@@ -40,11 +40,11 @@ const learnPageCardList = {
    'ymd': {
       section: 'word', type: 'ymd', title: '年,月,日',
       gridItemList: gridList.ymd, additionAction: (grid, index) => {
-         if (index == 10) addEl(grid, 'p', 'card block', `在「年、月、日」後面加上「間（かん/kan）」，是用來表示一段持續的時間長度（期間），例如「一年間（いちねんかん）」。`);
-         else if (index == 25) addEl(grid, 'p', 'card block', `「幾個月」在日文有兩種表現，加「間」或不加，例如「十か月」「十か月間」。<br>*「十か月」正式讀音為「じっかげつ」，不過一般會話多講「じゅっかげつ」。`);
+         if (index == 10) addEl(grid, 'div', 'card block disabled', `在「年、月、日」後面加上「間（かん/kan）」，是用來表示一段持續的時間長度（期間），例如「一年間（いちねんかん）」。`);
+         else if (index == 25) addEl(grid, 'div', 'card block disabled', `「幾個月」在日文有兩種表現，加「間」或不加，例如「十か月」「十か月間」。<br>*「十か月」正式讀音為「じっかげつ」，不過一般會話多講「じゅっかげつ」。`);
          else if (index == 60) {
-            addEl(grid, 'p', 'card block', `1-10日的唸法是訓讀(和音)，11日以後則是音讀(漢音)<br>*要注意14日、24日，以及19日和29日的唸法。<br>*20日是"はつか"而不是"にじゅにち"`);
-            addEl(grid, 'p', 'card block', `雖然有「${getRubyText("一日間", "いちにちかん")}」的說法，但很少用，一般都會根據情況，用「${getRubyText("当日", "とうじつ")}」、「${getRubyText("一日", "いちにち")}」或「${getRubyText("一日中", "いちにちじゅう")}」等說法。`);
+            addEl(grid, 'div', 'card block disabled', `1-10日的唸法是訓讀(和音)，11日以後則是音讀(漢音)<br>*要注意14日、24日，以及19日和29日的唸法。<br>*20日是"はつか"而不是"にじゅにち"`);
+            addEl(grid, 'div', 'card block disabled', `雖然有「${getRubyText("一日間", "いちにちかん")}」的說法，但很少用，一般都會根據情況，用「${getRubyText("当日", "とうじつ")}」、「${getRubyText("一日", "いちにち")}」或「${getRubyText("一日中", "いちにちじゅう")}」等說法。`);
          }
       },
       content: (item) => `<div>${item.hk}</div><div class="desc">${item.hg || item.ka}</div>`
@@ -64,40 +64,100 @@ const learnPageCardList = {
       gridItemList: gridList.transport, additionAction: (grid, index) => { },
       content: (item) => `<div>${item.hk.split('/')[0]}${item.em}</div><div class="desc">${item.hg || item.ka}</div>`
    },
+   'partOfSpeech': {
+      section: 'grammer', type: 'partOfSpeech', title: "詞類 - 共10類", subtitle: "不需要背。需要時才了解一下。",
+      gridItemList: [''], additionAction: (grid, index) => {
+         if (index == 0) {
+            addEl(grid, 'div', 'card block disabled', `
+<p class="title">自立語</p>
+<p>${getRubyText("體言", "たいげん")}(無活用): 名詞, 副詞, 連體詞, 接續詞, 感動詞</p>
+<p>${getRubyText("用言", "ようげん")}(有活用): 動詞, 形容詞, 形容動詞</p>
+<p class="title">附屬語</p>
+無活用: 助詞<br>
+有活用: 助動詞<br>
+<br>
+<p class="subtitle">解釋</p>
+自立語: 可以單獨表達意思的單字。<br>
+附屬語: 無法獨立成為文節的單字，需要附在自立語的後面。<br>
+無活用: 文法上沒有變化。<br>
+有活用: 文法上會有變化。例如: 動詞基本有6種，形容詞基本有5種。
+         `);
+            const nounBtn = addEl(grid, 'div', 'card block', `<p class="subtitle">名詞:</p>表示人、事情、事物、概念…等等名稱的單字。`);
+            nounBtn.addEventListener('click', () => {
+               if (!subPageList.noun.gridItemList) createLearnPage('noun', learnPageCardList.noun, subPageList.noun.page);
+               showSubPage(mainPageList.learn.page, 'noun', subPageList.noun.page);
+            });
+            addEl(grid, 'div', 'card block disabled', `<p class="subtitle">副詞:</p>用來修飾用言 (動詞、形容詞和形容動詞) 的單字，表示狀態或程度。`);
+            addEl(grid, 'div', 'card block disabled', `<p class="subtitle">連體詞:</p>修飾名詞的單字，連接在名詞的前面，指向名詞或表示性質、狀態。`);
+            addEl(grid, 'div', 'card block disabled', `<p class="subtitle">接續詞:</p>承接前後句子或詞語之功用。`);
+            addEl(grid, 'div', 'card block disabled', `<p class="subtitle">感動詞:</p>表示感情、回答、呼叫、打招呼等的詞，一般在句子開頭出現。`);
+            addEl(grid, 'div', 'card block disabled', `<p class="subtitle">動詞:</p>表示動作、行為、作用、存在等的單字。`);
+            addEl(grid, 'div', 'card block disabled', `<p class="subtitle">形容詞&形容動詞:</p>都是用來形容事物的性質、狀態和感情等的單詞。差別只在於語尾變化不同。<br>形容詞: 「い(尾部)形容詞」，形容動詞:「な(尾部)形容詞」`);
+            const particleBtn = addEl(grid, 'div', 'card block', `<p class="subtitle">助詞:</p>連接兩種不同的句子或詞語，並建立關係或添增意義。`);
+            particleBtn.addEventListener('click', () => {
+               if (!subPageList.particle.gridItemList) createLearnPage('particle', learnPageCardList.particle, subPageList.particle.page);
+               showSubPage(mainPageList.learn.page, 'particle', subPageList.particle.page);
+            });
+            const auxiliaryVerbBtn = addEl(grid, 'div', 'card block', `<p class="subtitle">助動詞:</p>主要為動詞接續之功用。`);
+            auxiliaryVerbBtn.addEventListener('click', () => {
+               if (!subPageList.auxiliaryVerb.gridItemList) createLearnPage('auxiliaryVerb', learnPageCardList.auxiliaryVerb, subPageList.auxiliaryVerb.page);
+               showSubPage(mainPageList.learn.page, 'auxiliaryVerb', subPageList.auxiliaryVerb.page);
+            });
+         }
+      }, content: () => ``
+   },
+   'noun': {
+      section: 'grammer', type: 'noun', title: "名詞", subtitle: "不需要背。需要時才了解一下。",
+      gridItemList: [''], additionAction: (grid, index) => {
+         if (index == 0) {
+            addEl(grid, 'div', 'card block disabled', `表示人、事情、事物、概念…等等名稱的單字。`);
+            addEl(grid, 'div', 'card block disabled', `<p class="subtitle">名詞分為5種類</p>分別是「普通名詞」、「固有名詞」、「数詞」、「代名詞」和「形式名詞」。`);
+            addEl(grid, 'div', 'card block disabled', `<p class="subtitle">普通名詞:</p>表示一般事物、 概念… 等普通東西的名稱。<p class="desc">例如： 車 ( くるま )､ 本 ( ほん )､ 家 ( いえ )､ 猫 ( ねこ )､ 電車 ( でんしゃ )､ 前 ( まえ )､ 意見 ( いけん )､ 平和 ( へいわ )､ 道 ( みち )､ 人 ( ひと )､ 昨日 ( きのう ) …</p>`);
+            addEl(grid, 'div', 'card block disabled', `<p class="subtitle">固有名詞:</p>表示人物、 地名、 國家、 建築物、 作品… 等基本上獨一無二的東西。<p class="desc">例如： 香港 ( ホンコン )､ 日本 ( にほん )､ エッフェル塔 ( エッフェルとう ) ､ 清少納言 ( せいしょうなごん )､ 富士山 ( ふじさん ) …</p>`);
+            addEl(grid, 'div', 'card block disabled', `<p class="subtitle">数詞:</p>表示東西的數量、順序… 等基本上有數字存在／跟數字有關的名詞。<p class="desc">例如：五 ( ご )､ 3歳 ( さんさい )､ 二番目 ( にばんめ )､ 三月 ( さんがつ )､ 一つ ( ひとつ )､ ひとり､ 何個 ( なんこ )､ いくつ …</p>`);
+            addEl(grid, 'div', 'card block disabled', `<p class="subtitle">代名詞:</p>是不直接用名稱來稱呼人/物/方向，而用「你」、「我」、「他」… 等字代替。<p class="desc">例如： わたし､ あなた､ 彼 ( かれ )､ きみ､ どれ､ そこ､ こちら …</p>`);
+            addEl(grid, 'div', 'card block disabled', `<p class="subtitle">形式名詞:</p>在句子中沒有具體實質上的意思。只是在形式上／句型上需要而使用的名詞。<p class="desc">例句： 私は絵を描くことが好きです。 (這こと的作用是把畫畫這動詞名詞化)</p>`);
+         }
+      }, content: () => ``
+   },
+   'particle': {
+      section: 'grammer', type: 'particle', title: "助詞", subtitle: "不需要背。需要時才了解一下。",
+      gridItemList: [''], additionAction: (grid, index) => {
+         if (index == 0) {
+            addEl(grid, 'div', 'card block disabled', `連接兩種不同的句子或詞語，並建立關係或添增意義。`);
+            addEl(grid, 'div', 'card block disabled', `<p class="subtitle">助詞分為4種類</p>分別是「格助詞」「接続助詞」「副助詞」和「終助詞」。`);
+            addEl(grid, 'div', 'card block disabled', `<p class="subtitle">格助詞:</p>就是同要跟在名詞後， 表示文節關係的助詞。<p class="desc">例如: 「橋を渡る」的「を」， 表示「通過點」。</p>`);
+            addEl(grid, 'div', 'card block disabled', `<p class="subtitle">接続助詞:</p>就是跟在用言或助動詞後， 連接前後文節的助詞。<p class="desc">例如: 「ご飯を食べながら話す。」的「ながら」， 表示兩個動作同時進行。</p>`);
+            addEl(grid, 'div', 'card block disabled', `<p class="subtitle">副助詞:</p>就是為句子附加各種意思的助詞。<p class="desc">例如: 「私も」的「も」， 表示「同類」。</p>`);
+            addEl(grid, 'div', 'card block disabled', `<p class="subtitle">終助詞:</p>就是在句子尾端為句子附加各種意思的助詞。<p class="desc">例如: 問句句尾的「ですか」的「か」， 表示疑問。</p>`);
+         }
+      }, content: () => ``
+   },
+   'auxiliaryVerb': {
+      section: 'grammer', type: 'auxiliaryVerb', title: "助動詞", subtitle: "不需要背。需要時才了解一下。",
+      gridItemList: [''], additionAction: (grid, index) => {
+         if (index == 0) {
+            addEl(grid, 'div', 'card block disabled', `是為句子添加不同意義的單字， 例如能顯示說話人的判斷/ 感情。<br>在句末出現的情況較多。`);
+            addEl(grid, 'div', 'card block disabled', `<p class="subtitle">例子1: ます</p>丁寧體<p class="desc"></p>`);
+            addEl(grid, 'div', 'card block disabled', `<p class="subtitle">例子2: だ</p>断定<p class="desc"></p>`);
+            addEl(grid, 'div', 'card block disabled', `<p class="subtitle">例子3: です</p>丁寧な断定<p class="desc"></p>`);
+            addEl(grid, 'div', 'card block disabled', `<p class="subtitle">例子4: た / だ</p>過去 丨 完了 丨 存続 丨 確認<p class="desc"></p>`);
+            addEl(grid, 'div', 'card block disabled', `<p class="subtitle">例子5: ない / ぬ．ん</p>打ち消し ( = 否定 )<p class="desc"></p>`);
+            addEl(grid, 'div', 'card block disabled', `<p class="subtitle">例子6: う / よう</p>推量 丨 意志<p class="desc"></p>`);
+            addEl(grid, 'div', 'card block disabled', `<p class="subtitle">例子7: まい</p>打ち消しの推量 丨 打ち消しの意志<p class="desc"></p>`);
+            addEl(grid, 'div', 'card block disabled', `<p class="subtitle">例子8: たい / たがる</p>希望<p class="desc"></p>`);
+            addEl(grid, 'div', 'card block disabled', `<p class="subtitle">例子9: らしい</p>推定<p class="desc"></p>`);
+            addEl(grid, 'div', 'card block disabled', `<p class="subtitle">例子10: ようだ / ようです</p>たとえ ( = 比喩 ) 丨 推定 丨 例示<p class="desc"></p>`);
+            addEl(grid, 'div', 'card block disabled', `<p class="subtitle">例子11: そうだ / そうです</p>様態 丨 伝聞<p class="desc"></p>`);
+            addEl(grid, 'div', 'card block disabled', `<p class="subtitle">例子12: せる / させる</p>使役<p class="desc"></p>`);
+            addEl(grid, 'div', 'card block disabled', `<p class="subtitle">例子13: れる / られる</p>受け身 丨 可能 丨 自発 丨 尊敬<p class="desc"></p>`);
+         }
+      }, content: () => ``
+   },
    'grammer1': {
       section: 'grammer', type: 'grammer1', title: "文法1",
       gridItemList: grammer1GridList, additionAction: (grid, index) => { },
       content: (item) => `<div>${item.hg}</div><div class="desc">(${item.hk})</div>`
-   },
-   'greeting': {
-      section: 'sentense', type: 'greeting', title: "基本問候語",
-      gridItemList: greetingGridList, additionAction: (grid, index) => { },
-      content: (item) => `<div>${item.jp || item.hg || getRubySentense(item)}</div><div class="desc">(${item.hk})</div>`
-   },
-   'usualQuestion': {
-      section: 'sentense', type: 'usualQuestion', title: "常用詢問問題",
-      gridItemList: usualQuestionGridList, additionAction: (grid, index) => { },
-      content: (item) => `<div>${item.jp || item.hg || getRubySentense(item)}</div><div class="desc">(${item.hk})</div>`
-   },
-   'hotelSentense': {
-      section: 'sentense', type: 'hotelSentense', title: "酒店相關對話",
-      gridItemList: hotelSentenseGridList, additionAction: (grid, index) => { },
-      content: (item) => `<div>${item.jp || item.hg || getRubySentense(item)}</div><div class="desc">(${item.hk})</div>`
-   },
-   'restaurantSentense': {
-      section: 'sentense', type: 'restaurantSentense', title: "餐廳相關對話",
-      gridItemList: restaurantSentenseGridList, additionAction: (grid, index) => { },
-      content: (item) => `<div>${item.jp || item.hg || getRubySentense(item)}</div><div class="desc">(${item.hk})</div>`
-   },
-   'stationSentense': {
-      section: 'sentense', type: 'stationSentense', title: "車站相關對話",
-      gridItemList: stationSentenseGridList, additionAction: (grid, index) => { },
-      content: (item) => `<div>${item.jp || item.hg || getRubySentense(item)}</div><div class="desc">(${item.hk})</div>`
-   },
-   'shoppingSentense': {
-      section: 'sentense', type: 'shoppingSentense', title: "購物相關對話",
-      gridItemList: shoppingSentenseGridList, additionAction: (grid, index) => { },
-      content: (item) => `<div>${item.jp || item.hg || getRubySentense(item)}</div><div class="desc">(${item.hk})</div>`
    },
 };
 const STORAGE_KEY = "self-jp";
@@ -141,26 +201,26 @@ const learnPageSection = {
    'kana': addEl(addEl(mainPageList.learn.page, 'div', 'section'), 'p', 'subtitle', "五十音").parentElement,
    'word': addEl(addEl(mainPageList.learn.page, 'div', 'section'), 'p', 'subtitle', "單詞").parentElement,
    'grammer': addEl(addEl(mainPageList.learn.page, 'div', 'section'), 'p', 'subtitle', "文法").parentElement,
-   'sentense': addEl(addEl(mainPageList.learn.page, 'div', 'section'), 'p', 'subtitle', "句子").parentElement,
 };
+function createLearnPage(type, obj, page) {
+   container.append(page);
+   addEl(page, 'p', 'title', obj.title);
+   if (obj.subtitle) addEl(page, 'p', 'desc', obj.subtitle);
+   const content = addEl(page, 'div', 'content');
+   subPageList[type].gridItemList = generateGridItem(content, obj.section, type, obj.gridItemList, (index) => obj.additionAction(content, index), (item) => obj.content(item));
+   if (obj.section == 'kana') {
+      const boardBtn = addEl(content, 'button', 'board btn', '切換練字版');
+      boardBtn.addEventListener('click', () => { content.classList.toggle('board'); });
+   }
+}
 const subPageList = {};
 Object.entries(learnPageCardList).forEach(([type, obj]) => {
    const card = addEl(learnPageSection[obj.section], 'div', 'card');
    addEl(card, 'div', 'title', obj.title);
    const page = addEl(undefined, 'div', `page sub ${type} ${obj.section}`);
-   const createPage = () => {
-      container.append(page);
-      addEl(page, 'p', 'title', obj.title);
-      // addEl(page, 'p', 'desc', '點擊格子即可聽發音');
-      const content = addEl(page, 'div', 'content');
-      subPageList[type] = { page, gridItemList: generateGridItem(content, obj.section, type, obj.gridItemList, (index) => obj.additionAction(content, index), (item) => obj.content(item)) };
-      if (obj.section == 'kana') {
-         const boardBtn = addEl(content, 'button', 'board btn', '切換練字版');
-         boardBtn.addEventListener('click', () => { content.classList.toggle('board'); });
-      }
-   }
+   subPageList[type] = { page };
    card.addEventListener('click', () => {
-      if (!subPageList[type]) createPage();
+      if (!subPageList[type].gridItemList) createLearnPage(type, obj, page);
       showSubPage(mainPageList.learn.page, type, page);
    });
 });
@@ -250,9 +310,13 @@ const posClassMap = {
    '主語': 'pronoun',
    '名詞': 'noun',
    '動詞': 'verb',
-   '形容詞': 'adjective'
+   '形容詞': 'adjective',
+   '助詞': 'particle',
+   '助動詞': 'particle',
+   '副助詞': 'particle',
 };
 function addChatBubble(parent, type, obj) {
+   if (obj.key) obj = jpData.sentense[obj.key];
    const bubble = addEl(parent, 'div', `${type} bubble`);
    addEl(bubble, 'p', 'hk', obj.hk);
    const answer = addEl(bubble, 'div', 'answer');
@@ -547,7 +611,7 @@ class WordPanel {
       const header = addEl(this.panel, 'div', 'header');
       this.title = addEl(header, 'span', 'title');
       this.hkText = addEl(header, 'span', 'hk');
-      this.desc = addEl(header, 'span', 'desc');
+      this.desc = addEl(header, 'span', 'desc full');
       this.explanation = addEl(this.panel, 'p', 'explanation');
       this.conjugationSection = addEl(this.panel, 'div', 'section block conjugation');
       this.conjugationTBody = addTable(this.conjugationSection, 'conjugation', []);
@@ -576,13 +640,13 @@ class WordPanel {
       if (item.ex && item.ex.length > 0) {
          this.exampleSection.innerHTML = '';
          this.exampleSection.style.display = 'flex';
-         const wordList = (item.jp || item.hg || item.ka)?.split(/[/〜]/).filter(w => w.length > 0).reverse() ?? [];
+         const wordList = (item.jp || item.hg || item.ka)?.split("(")[0]?.split(/[/〜]/).filter(w => w.length > 0).reverse() ?? [];
          item.ex.forEach(ex => {
             const w = jpData.word[ex] ?? ex;
             const d = addEl(this.exampleSection, 'div', 'word');
             let word = w.jp || w.hg;
             for (let w of wordList) word = word.replaceAll(w.trim(), `<span style="color: red;font-weight:bold;">${w.trim()}</span>`);
-            d.innerHTML = `<p class="hk">${w.hk}</p>${word}${w.rm ? ` <span class="desc">(${w.rm})</span>` : ''}`;
+            d.innerHTML = `<p class="hk full">${w.hk}</p>${word}${w.rm ? ` <span class="desc full">(${w.rm})</span>` : ''}`;
             d.addEventListener('click', () => speakJp(w.jp || w.hg));
          });
       } else {
@@ -897,13 +961,14 @@ class MiniQuiz {
       if (!this.updateMastery) return;
       const currentUnlocked = progressData.learning[currentPageType].unlock;
       if (currentUnlocked >= 46) return;
+      const section = learnPageCardList[currentPageType].section;
       const gridList = learnPageCardList[currentPageType].gridItemList;
       const rowEnd = Math.min(currentUnlocked, gridList.length);
       let totalMastery = 0, count = 0;
       for (let i = 0; i < rowEnd; i++) {
-         const rm = gridList[i];
-         if (rm == '') continue;
-         const item = jpData.word[rm];
+         const key = gridList[i];
+         if (key == '') continue;
+         const item = jpData[section][key];
          if (item.hg) {
             totalMastery += (progressData.learning[currentPageType].mastery[item.hg] || 0);
             count++;
@@ -1271,7 +1336,7 @@ function showSubPage(mainPage, type, page) {
    currentPageType = type;
    lastPage = mainPage;
    switchPage(page);
-   if (learnPageCardList[type]) floatNav.append(miniQuiz.btn);
+   if (learnPageCardList[type]?.section == 'kana' || learnPageCardList[type]?.section == 'word') floatNav.append(miniQuiz.btn);
    if (learnPageCardList[type]?.sentenseList) floatNav.append(dragQuiz.btn);
    if (examPageCardList[type]) floatNav.append(submitExamAnswerBtn);
 }
@@ -1797,8 +1862,10 @@ window.addEventListener('load', () => {
    speechSynthesis.onvoiceschanged = loadVoices;
 });
 document.body.addEventListener('keydown', (e) => {
-   if (e.key == 'Escape') { if (lastPage) switchPage(lastPage); }
-   else if (e.key == 'F1') switchNavPage('learn');
+   if (e.key == 'Escape') {
+      if (wordPanel.grayBg.classList.contains('active')) { wordPanel.closePanel(); return; }
+      if (lastPage) switchPage(lastPage);
+   } else if (e.key == 'F1') switchNavPage('learn');
    else if (e.key == 'F2') switchNavPage('chat');
    else if (e.key == 'F3') switchNavPage('cards');
    else if (e.key == 'F4') switchNavPage('exam');
